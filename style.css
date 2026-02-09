@@ -1,0 +1,480 @@
+/* =========================
+   Modern CSS for your site
+   Paste into: style.css
+   Make sure bg.jpg is in the same folder
+   ========================= */
+
+/* --------- Variables --------- */
+:root{
+  --bg-accent: rgba(210, 5, 5, 0.55);
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.10);
+  --accent: #06b6d4;         /* cyan-ish accent */
+  --accent-2: #0ea5a4;
+  --text: #e6eef2;
+  --muted: #b6c2c7;
+  --radius: 12px;
+  --maxw: 1100px;
+}
+
+/* --------- Reset / Base --------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: url("yy.jpg") no-repeat center center fixed;
+  background-size: cover;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+
+/* optional subtle overlay so content is readable on bright images */
+.page-overlay{
+  position:fixed;
+  inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.45));
+  pointer-events:none;
+  z-index:0;
+}
+
+/* --------- Layout container --------- */
+.container{
+  width: calc(100% - 32px);
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 16px;
+  position:relative;
+  z-index:1; /* above overlay */
+}
+
+/* --------- Header / Nav --------- */
+header{
+  backdrop-filter: blur(6px);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.033), rgba(0,0,0,0.18));
+  border-bottom: 1px solid rgba(10, 11, 16, 0.378);
+  padding: 14px 0;
+}
+
+nav.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.logo{
+  font-weight:700;
+  letter-spacing:0.2px;
+  font-size:1.45rem;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* small accent line near logo */
+.logo .dot{
+  width:10px;height:10px;border-radius:50%;
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 12px rgb(0, 110, 255);
+}
+
+/* nav links */
+.nav-links{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.nav-links a{
+  color:var(--text);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:10px;
+  font-weight:500;
+  transition: all 220ms ease;
+  background:transparent;
+}
+.nav-links a:hover{
+  background: rgba(111, 255, 0, 0.996);
+  transform: translateY(-2px);
+}
+.nav-links a.active{
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35), inset 0 -2px 12px rgba(14,165,164,0.06);
+}
+
+/* --------- Hero --------- */
+.hero{
+  margin:28px 0;
+  padding:44px 28px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 12px 40px rgba(2,6,23,0.55);
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* dark overlay inside hero for better contrast */
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.5));
+  z-index:0;
+  border-radius:inherit;
+}
+.hero > * { position:relative; z-index:1; }
+
+/* hero title shine + glow */
+.title{
+  font-size:2.25rem;
+  margin:0 0 12px 0;
+  color: rgba(242, 243, 255, 0.927);
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 8px rgba(5, 80, 80, 0.55), 0 0 20px rgba(14,165,164,0.18);
+  display:inline-block;
+  overflow:hidden;
+}
+
+/* moving shine */
+.title::after{
+  content:"";
+  position:absolute;
+  top:0; left:-110%;
+  width:80%; height:100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.9), transparent);
+  transform:skewX(-20deg);
+  animation: shine 2.2s ease-in-out infinite;
+}
+@keyframes shine{ 100%{ left:170%; } }
+
+.hero p{
+  color:var(--muted);
+  max-width:760px;
+  margin:0 auto;
+}
+
+/* CTA buttons row */
+.hero .cta{
+  margin-top:18px;
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.btn-primary{
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#042027;
+  box-shadow: 0 8px 30px rgba(14,165,164,0.18);
+}
+.btn-ghost{
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.btn:hover{ transform: translateY(-4px); }
+
+/* --------- Grid / Cards --------- */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:18px;
+  margin: 18px 0 40px 0;
+}
+
+.card{
+  padding:18px;
+  border-radius:12px;
+  background: linear-gradient(180deg,var(--glass), rgba(15, 101, 18, 0.306));
+  border: 1px solid rgba(191, 255, 0, 0.704);
+  box-shadow: 0 8px 30px rgba(218, 5, 5, 0.601);
+  transition: transform 350ms cubic-bezier(.2,.9,.2,1), box-shadow 350ms;
+  transform-origin: center;
+  overflow:hidden;
+}
+.card h3{ margin:0 0 8px 0; color:var(--text) }
+.card p{ color:var(--muted); margin:0 }
+
+/* hover effect: lift + glow */
+.card:hover{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(2,6,23,0.6), 0 0 30px rgba(14,165,164,0.06);
+}
+
+/* small icon/line accent */
+.card::before{
+  content:"";
+  display:block;
+  height:4px;
+  width:60px;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  border-radius:4px;
+  margin-bottom:12px;
+}
+
+/* --------- Footer --------- */
+footer{
+  margin:30px 0 60px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* --------- Fade-in entrance (on page load) --------- */
+.fade-in {
+  opacity:0;
+  transform: translateY(22px);
+  animation: fadeUp 0.9s forwards;
+}
+.fade-in.delay-1 { animation-delay:0.25s }
+.fade-in.delay-2 { animation-delay:0.45s }
+.fade-in.delay-3 { animation-delay:0.65s }
+
+@keyframes fadeUp {
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* --------- Small screens --------- */
+@media (max-width:800px){
+  .title{ font-size:1.6rem }
+  .hero{ padding:28px 18px }
+  .logo{ font-size:1.2rem }
+  nav.navbar{ flex-direction:column; gap:12px; align-items:flex-start; }
+}
+
+/* --------- Accessibility helpers --------- */
+/* focus state for keyboard users */
+a:focus, button:focus{
+  outline: 3px solid rgba(14,165,164,0.18);
+  outline-offset: 4px;
+  border-radius:8px;
+}
+
+/* --------- Utility spacing (optional) --------- */
+.mt-12{ margin-top:12px }
+.mb-12{ margin-bottom:12px }
+.text-muted{ color:var(--muted) }
+.center{ text-align:center }
+
+
+
+ /* Example: smartphones */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  header nav ul {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+/* ====== Search Bar Style ====== */
+.nav-links input#searchInput {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #0b8457;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* ====== Search Bar Style ====== */
+.nav-links input#searchInput {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #0b8457;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.nav-links input#searchInput:focus {
+    border-color: #f0a500;
+    box-shadow: 0 0 5px rgba(240, 165, 0, 0.5);
+}
+
+.nav-links button {
+    padding: 8px 14px;
+    margin-left: 6px;
+    border: none;
+    border-radius: 8px;
+    background-color: #000000;
+    color: #000000;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-links button:hover {
+    background-color: #f0a500;
+    color: #000;
+    transform: scale(1.05);
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ====== Global styles for mobile ====== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.5;
+}
+
+/* ====== Header & Navigation ====== */
+header .container {
+  padding: 10px 15px;
+}
+
+.navbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.navbar input[type="text"] {
+  width: 100%;
+  max-width: 300px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.navbar button {
+  width: 100%;
+  max-width: 100px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #0b8457;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ====== Hero Section ====== */
+.hero h1.title {
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.hero p {
+  font-size: 1rem;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.cta a {
+  font-size: 14px;
+  padding: 8px 12px;
+}
+
+/* ====== Cards / Features ====== */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 10px;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+}
+
+/* ====== Music Player ====== */
+.player {
+  max-width: 95%;
+  margin: 20px auto;
+}
+
+/* ====== Footer ====== */
+footer {
+  font-size: 0.9rem;
+  padding: 15px;
+  text-align: center;
+}
+
+/* ====== Media Queries for bigger devices ====== */
+@media screen and (min-width: 769px) {
+  .grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .card {
+    flex: 1 1 calc(33.333% - 20px);
+  }
+}
+
+/* ====== Media Queries for small devices ====== */
+@media screen and (max-width: 480px) {
+  .hero h1.title {
+    font-size: 1.4rem;
+  }
+
+  .cta a {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .navbar .nav-links {
+    gap: 5px;
+  }
+}
+/* Default background (PC / Desktop) */
+body {
+  background-image: url('yy.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  body {
+    background-image: url('SS.jpg');
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  body {
+    background-image: url('SS.jpg');
+  }
+}
